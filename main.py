@@ -5,7 +5,8 @@ from math import gcd, isqrt, prod
 def _primes_upto(limit):
     sieve = bytearray(b"\x01") * (limit + 1)
     sieve[0:2] = b"\x00\x00"
-    for i in range(2, isqrt(limit) + 1):
+    root_limit = isqrt(limit)
+    for i in range(2, root_limit + 1):
         if sieve[i]:
             step = i
             start = i * i
@@ -291,11 +292,12 @@ def _sigma_all(numbers):
                 stack.append((g, scale, idx))
                 stack.append((value // g, scale, idx))
     answers = []
+    append_answer = answers.append
     for fac in factors:
         sigma = 1
         for p, e in fac.items():
             sigma *= (pow(p, e + 1) - 1) // (p - 1)
-        answers.append(sigma)
+        append_answer(sigma)
     return answers
 
 
